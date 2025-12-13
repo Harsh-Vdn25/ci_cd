@@ -1,11 +1,15 @@
 export default async function Home(){
-  const res = await fetch("http://localhost:5001");
+  const url = process.env.HTTP_URL;
+    if(!url){
+    throw new Error("No env found");
+  }
+  const res = await fetch(url);
   const user = await res.json();
-  console.log(user)
   return (
     <div>
-      {user?.id}
-      {user?.username}
+      id:{user?.id}
+
+      username:{user?.username}
     </div>
   );
 }
