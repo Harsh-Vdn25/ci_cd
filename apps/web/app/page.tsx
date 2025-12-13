@@ -1,10 +1,6 @@
+import { prisma } from '@repo/db/client'
 export default async function Home(){
-  const url = process.env.HTTP_URL;
-    if(!url){
-    throw new Error("No env found");
-  }
-  const res = await fetch(url);
-  const user = await res.json();
+  const user = await prisma.user.findFirst();
   return (
     <div>
       id:{user?.id}
