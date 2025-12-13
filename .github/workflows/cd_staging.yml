@@ -11,14 +11,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: SSH into server
-        run: |
+       - run: |
           echo ${{secrets.SSH_PRIVATE_KEY}} &> ~/ssh_key
-          chmod 600 ssh_key
-           ssh -o StrictHostKeyChecking=no -i ssh_key ubuntu@13.51.243.214 << 'EOF'
-          cd ~/ci_cd || exit 1
-          git pull 
+          ssh -i ~/ssh_key ubuntu@13.51.243.214
+          cd ci_cd/ && git pull 
           pnpm install
           pnpm run build
           pm2 restart web http-server ws-server
-          EOF
